@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Deny all access by default unless explicitly permitted below.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Feature 1: Wishlist Tracker & Store
+      match /wishlist/{itemId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.price is number
+          && request.resource.data.price >= 0
+          && request.resource.data.currency is string
+          && request.resource.data.isPurchased is bool;
+        allow delete: if isOwner(userId);
+      }
+
+      // Feature 2: Multi-Person Period & Cycle Tracker
+      match /cycle_profiles/{profileId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.averageCycleLength is int
+          && request.resource.data.averageCycleLength >= 15
+          && request.resource.data.averageCycleLength <= 60
+          && request.resource.data.averagePeriodLength is int
+          && request.resource.data.averagePeriodLength >= 1
+          && request.resource.data.averagePeriodLength <= 14;
+        allow delete: if isOwner(userId);
+
+        match /logs/{logId} {
+          allow read: if isOwner(userId);
+          allow create, update: if isOwner(userId)
+            && request.resource.data.startDate is timestamp
+            && request.resource.data.symptoms is list;
+          allow delete: if isOwner(userId);
+        }
+      }
+
+      // Feature 3: Birthday & Event Tracker
+      match /events/{eventId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.eventDate is timestamp
+          && request.resource.data.isRecurringAnnual is bool
+          && request.resource.data.reminderOffsets is list;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

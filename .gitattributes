@@ -1,0 +1,17 @@
+* text=auto
+
+# Enforce LF on Dart, YAML, Markdown, Gradle, and shell files
+*.dart text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.kts text eol=lf
+*.pro text eol=lf
+*.rules text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+
+# Enforce CRLF on Windows batch/PowerShell scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

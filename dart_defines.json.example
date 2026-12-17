@@ -1,0 +1,7 @@
+{
+  "FIREBASE_API_KEY": "YOUR_ANDROID_FIREBASE_API_KEY",
+  "FIREBASE_APP_ID": "1:000000000000:android:0000000000000000",
+  "FIREBASE_MESSAGING_SENDER_ID": "000000000000",
+  "FIREBASE_PROJECT_ID": "your-vdzu-firebase-project",
+  "FIREBASE_STORAGE_BUCKET": "your-vdzu-firebase-project.firebasestorage.app"
+}

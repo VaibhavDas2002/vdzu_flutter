@@ -1,0 +1,54 @@
+name: Deploy Firestore Rules
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firestore.indexes.json
+      - firebase.json
+      - .firebaserc
+  workflow_dispatch:
+
+jobs:
+  deploy-rules:
+    name: Validate & Deploy Firestore Rules
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Firebase JSON configuration
+        run: |
+          python3 -m json.tool firebase.json >/dev/null
+          python3 -m json.tool .firebaserc >/dev/null
+          python3 -m json.tool firestore.indexes.json >/dev/null
+          test -s firestore.rules
+
+      - name: Check Firebase service account secret
+        id: check_secret
+        env:
+          HAS_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+        run: echo "configured=$HAS_SECRET" >> "$GITHUB_OUTPUT"
+
+      - name: Write service account credentials
+        if: steps.check_secret.outputs.configured == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s\n' "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-sa.json
+
+      - name: Deploy Firestore security rules to vdzu-57602
+        if: steps.check_secret.outputs.configured == 'true'
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/firebase-sa.json
+        run: npx --yes firebase-tools deploy --only firestore:rules --non-interactive
+
+      - name: Cleanup credentials & report status
+        if: always()
+        run: |
+          rm -f /tmp/firebase-sa.json
+          if [ "${{ steps.check_secret.outputs.configured }}" != "true" ]; then
+            echo "Skipped automatic deploy because FIREBASE_SERVICE_ACCOUNT secret is not configured."
+          fi

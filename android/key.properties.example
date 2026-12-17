@@ -1,0 +1,6 @@
+# Copy this file to `android/key.properties` (never commit `key.properties` or `*.jks`).
+# Paths are relative to the `android/` directory.
+storePassword=CHANGE_ME_STORE_PASSWORD
+keyPassword=CHANGE_ME_KEY_PASSWORD
+keyAlias=vdzu-release
+storeFile=app/vdzu-release-key.jks
