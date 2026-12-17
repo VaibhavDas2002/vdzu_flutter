@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vdzu/core/constants/app_constants.dart';
 import 'package:vdzu/core/extensions/context_extensions.dart';
+import 'package:vdzu/core/widgets/vdzu_logo.dart';
 import 'package:vdzu/features/auth/presentation/providers/auth_providers.dart';
 
 /// Branded Material 3 sign-in screen for Google OAuth + Calendar permission.
@@ -31,36 +32,11 @@ class LoginScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Center(
-                    child: Container(
-                      width: 84,
-                      height: 84,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            colorScheme.primary,
-                            colorScheme.tertiary,
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: colorScheme.primary.withValues(alpha: 0.28),
-                            blurRadius: 24,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        'V',
-                        style: theme.textTheme.displaySmall?.copyWith(
-                          color: colorScheme.onPrimary,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
+                  const Center(
+                    child: VdzuLogo(
+                      size: 92,
+                      borderRadius: 24,
+                      showShadow: true,
                     ),
                   ),
                   const SizedBox(height: 24),

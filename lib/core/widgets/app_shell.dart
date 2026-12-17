@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vdzu/core/registry/feature_registry.dart';
+import 'package:vdzu/core/widgets/vdzu_logo.dart';
 
 /// Adaptive Material 3 navigation shell supporting mobile [NavigationBar] and
 /// tablet/desktop [NavigationRail], dynamically populated from [FeatureRegistry].
@@ -31,18 +32,9 @@ class AppShell extends ConsumerWidget {
               selectedIndex: currentIndex,
               onDestinationSelected: onDestinationSelected,
               labelType: NavigationRailLabelType.all,
-              leading: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: CircleAvatar(
-                  backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                  child: Text(
-                    'V',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
-                  ),
-                ),
+              leading: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: VdzuLogo(size: 40, borderRadius: 12),
               ),
               destinations: [
                 const NavigationRailDestination(

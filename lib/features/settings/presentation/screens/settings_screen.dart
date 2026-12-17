@@ -2,9 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vdzu/core/constants/app_constants.dart';
 import 'package:vdzu/core/extensions/context_extensions.dart';
+import 'package:vdzu/core/services/firestore_service.dart';
 import 'package:vdzu/core/services/notification_service.dart';
 import 'package:vdzu/core/theme/theme_provider.dart';
 import 'package:vdzu/core/widgets/confirmation_dialog.dart';
+import 'package:vdzu/core/widgets/vdzu_logo.dart';
 import 'package:vdzu/features/auth/domain/app_user.dart';
 import 'package:vdzu/features/auth/presentation/providers/auth_providers.dart';
 import 'package:vdzu/features/settings/presentation/providers/settings_providers.dart';
@@ -244,6 +246,36 @@ class SettingsScreen extends ConsumerWidget {
                     child: const Text('Check'),
                   ),
                 ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.cloud_done_outlined),
+                  title: const Text('Cloud Firestore Connection'),
+                  subtitle: const Text(
+                    'Test live database write & readback for your account',
+                  ),
+                  trailing: TextButton(
+                    onPressed: user == null
+                        ? null
+                        : () async {
+                            try {
+                              final elapsed = await ref
+                                  .read(firestoreHealthServiceProvider)
+                                  .verifyConnectionAndWrite(user.uid);
+                              if (!context.mounted) return;
+                              context.showSnackBar(
+                                'Firestore write & read verified in ${elapsed.inMilliseconds} ms.',
+                              );
+                            } catch (err) {
+                              if (!context.mounted) return;
+                              context.showSnackBar(
+                                err.toString(),
+                                isError: true,
+                              );
+                            }
+                          },
+                    child: const Text('Test'),
+                  ),
+                ),
               ],
             ),
           ),
@@ -273,11 +305,17 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           Center(
-            child: Text(
-              '${AppConstants.appName} • Material Design 3',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+            child: Column(
+              children: [
+                const VdzuLogo(size: 36, borderRadius: 10),
+                const SizedBox(height: 8),
+                Text(
+                  '${AppConstants.appName} • Material Design 3',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

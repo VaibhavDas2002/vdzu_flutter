@@ -2,6 +2,9 @@
 abstract final class AppConstants {
   static const String appName = 'VDZU';
   static const String appTagline = 'Personal Utility Hub';
+  static const String logoAssetPath = 'assets/images/android-chrome-512x512.png';
+  static const String logoSmallAssetPath =
+      'assets/images/android-chrome-192x192.png';
 
   // Wishlist defaults
   static const String defaultCurrency = 'INR';

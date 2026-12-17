@@ -6,6 +6,7 @@ import 'package:vdzu/core/constants/app_constants.dart';
 import 'package:vdzu/core/registry/feature_registry.dart';
 import 'package:vdzu/core/router/route_names.dart';
 import 'package:vdzu/core/widgets/empty_state_view.dart';
+import 'package:vdzu/core/widgets/vdzu_logo.dart';
 import 'package:vdzu/features/auth/domain/app_user.dart';
 import 'package:vdzu/features/auth/presentation/providers/auth_providers.dart';
 
@@ -26,9 +27,16 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          AppConstants.appName,
-          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.8),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            VdzuLogo(size: 30, borderRadius: 9),
+            SizedBox(width: 10),
+            Text(
+              AppConstants.appName,
+              style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.8),
+            ),
+          ],
         ),
         actions: [
           if (calendarPerm == CalendarPermissionStatus.needsPermission)
